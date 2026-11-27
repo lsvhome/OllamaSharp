@@ -880,6 +880,86 @@ public class AbstractionMapperTests
 			request.Think.ShouldBe(false);
 		}
 
+		/// <summary>
+		/// Verifies that TextReasoningContent is serialized to Thinking
+		/// </summary>
+		[Test]
+		public void Maps_Thinking_Content_On_Outgoing_Messages()
+		{
+			var messages = new List<ChatMessage>
+			{
+				new(Microsoft.Extensions.AI.ChatRole.Assistant, [new TextReasoningContent("Standalone reasoning.")]),
+				new(
+					Microsoft.Extensions.AI.ChatRole.Assistant,
+					[
+						new TextContent(string.Empty),
+						new TextReasoningContent("Step 1. "),
+						new TextReasoningContent("Step 2."),
+						new FunctionCallContent("call_1", "read_file", new Dictionary<string, object?> { ["path"] = "a.txt" })
+					]),
+				new(
+					Microsoft.Extensions.AI.ChatRole.Assistant,
+					[
+						new TextReasoningContent("Thought before answer."),
+						new TextContent("Final answer.")
+					])
+			};
+
+			var request = AbstractionMapper.ToOllamaSharpChatRequest(
+				null,
+				messages,
+				null,
+				stream: false,
+				JsonSerializerOptions.Default);
+
+			var mapped = request.Messages!.ToList();
+			mapped.Count.ShouldBe(3);
+
+			mapped[0].Thinking.ShouldBe("Standalone reasoning.");
+			mapped[0].Content.ShouldBe(string.Empty);
+			mapped[0].ToolCalls.ShouldBeNull();
+
+			mapped[1].Thinking.ShouldBe("Step 1. Step 2.");
+			mapped[1].Content.ShouldBe(string.Empty);
+			mapped[1].ToolCalls!.Count().ShouldBe(1);
+
+			mapped[2].Thinking.ShouldBe("Thought before answer.");
+			mapped[2].Content.ShouldBe("Final answer.");
+		}
+
+		/// <summary>
+		/// Verifies that NumPredict set via RawRepresentationFactory is kept when MaxOutputTokens is not set.
+		/// </summary>
+		[Test]
+		public void Maps_MaxOutputTokens_Does_Not_Clear_RawRepresentation_NumPredict()
+		{
+			var options = new ChatOptions
+			{
+				RawRepresentationFactory = _ => new ChatRequest { Options = new RequestOptions { NumPredict = 128 } },
+			};
+
+			var request = AbstractionMapper.ToOllamaSharpChatRequest(new MockChatClient(), [], options, stream: true, JsonSerializerOptions.Default);
+
+			request.Options.NumPredict.ShouldBe(128);
+		}
+
+		/// <summary>
+		/// Verifies that MaxOutputTokens is used when the RawRepresentationFactory request has no NumPredict.
+		/// </summary>
+		[Test]
+		public void Maps_MaxOutputTokens_When_RawRepresentation_Has_No_NumPredict()
+		{
+			var options = new ChatOptions
+			{
+				MaxOutputTokens = 64,
+				RawRepresentationFactory = _ => new ChatRequest { Options = new RequestOptions { Temperature = 0.2f } },
+			};
+
+			var request = AbstractionMapper.ToOllamaSharpChatRequest(new MockChatClient(), [], options, stream: true, JsonSerializerOptions.Default);
+
+			request.Options.NumPredict.ShouldBe(64);
+		}
+
 		private sealed class MockChatClient : IChatClient
 		{
 			public void Dispose() { }
