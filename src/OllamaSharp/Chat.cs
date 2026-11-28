@@ -34,7 +34,7 @@ namespace OllamaSharp;
 /// </code>
 /// </example>
 /// </summary>
-public class Chat
+public class Chat : IChat
 {
 	/// <summary>
 	/// Event that gets fired before a message is sent to the AI model.
@@ -572,62 +572,4 @@ public class Chat
 	{
 		return $"{toolCall.Function?.Name ?? "(unnamed tool)"}({string.Join(", ", toolCall.Function?.Arguments?.Select(kvp => $"{kvp.Key}: {kvp.Value}") ?? [])})";
 	}
-	/// <summary>
-	/// Event arguments for chat events.
-	/// </summary>
-	public class ChatEventArgs : EventArgs
-	{
-		/// <summary>
-		/// The text content of the thinking process.
-		/// </summary>
-		public string? Text { get; set; }
-		/// <summary>
-		/// The state object associated with the event.
-		/// </summary>
-		public object? State { get; set; }
-	}
-	/// <summary>
-	/// Event arguments for tool result events.
-	/// </summary>
-	public class ToolResultEventArgs : EventArgs
-	{
-		/// <summary>
-		/// The result of the tool invocation.
-		/// </summary>
-		public ToolResult? ToolResult { get; set; }
-		/// <summary>
-		/// The state object associated with the event.
-		/// </summary>
-		public object? State { get; set; }
-	}
-	/// <summary>
-	/// Event arguments for tool call events.
-	/// </summary>
-	public class ToolCallEventArgs : EventArgs
-	{
-		/// <summary>
-		/// The tool call requested by the AI model.
-		/// </summary>
-		public Message.ToolCall? ToolCall { get; set; }
-		/// <summary>
-		/// The state object associated with the event.
-		/// </summary>
-		public object? State { get; set; }
-	}
-	/// <summary>
-	/// Event arguments for message events.
-	/// </summary>
-	public class MessageEventArgs : EventArgs
-	{
-		/// <summary>
-		/// The message associated with the event.
-		/// </summary>
-		public Message? Message { get; set; }
-		/// <summary>
-		/// The state object associated with the event.
-		/// </summary>
-		public object? State { get; set; }
-	}
-
-
 }
