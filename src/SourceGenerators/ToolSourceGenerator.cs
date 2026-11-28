@@ -216,7 +216,7 @@ public class ToolSourceGenerator : IIncrementalGenerator
 				if (p.IsOptional)
 				{
 					var defaultValue = p.ExplicitDefaultValue?.ToString() ?? p.Type.GetMembers().OfType<IFieldSymbol>().FirstOrDefault()?.Name;
-					paramLines.Add($@"{indent}{pType} {safeName} = ({pType})(Enum.TryParse(typeof({pType}), args.ContainsKey(""{pName}"") ? args[""{pName}""]?.ToString() ?? ""{defaultValue}"" : ""{defaultValue}"", ignoreCase: true, out var parsedEnumValue) ? parsedEnumValue : {defaultValue});");
+					paramLines.Add($@"{indent}{pType} {safeName} = ({pType})Enum.TryParse(typeof({pType}), args.ContainsKey(""{pName}"") ? args[""{pName}""]?.ToString() ?? ""{defaultValue}"" : ""{defaultValue}"", ignoreCase: true, out var parsedEnumValue) ? parsedEnumValue : {defaultValue});");
 				}
 				else
 				{
@@ -300,12 +300,10 @@ public class ToolSourceGenerator : IIncrementalGenerator
 		return
 $@"{(isAsync ? ASYNC_SIGNATURE : SYNC_SIGNATURE)}
         {{
-			lock(commandLockObj)
 			try
 			{{
             	if (args == null) args = new Dictionary<string, object?>();
 {paramBlock}
-//// throw new Exception(""TEST AAAAAA"");
             	{callPart}
 			}}
 			catch (Exception ex)
@@ -313,15 +311,8 @@ $@"{(isAsync ? ASYNC_SIGNATURE : SYNC_SIGNATURE)}
 				var ret = new
 				{{
 					Function = this.Function.Name,
-					//// Tool = this,
-					//// ToolCall = new
-					//// {{
-					//// 	Function = this.Function,
-					//// 	//// Arguments = string.Join(Environment.NewLine+Environment.NewLine, args)
-					//// }},
 					Result = ""False"",
 					Error = ex.Message,
-					//// Exception = ex
 				}};
 
 				System.IO.File.WriteAllText($""Exception_{{DateTime.Now.ToString(""yyyy_MM_dd_HH_mm_ss_ffff"")}}.txt"", ret.ToString());
@@ -364,7 +355,7 @@ using System.Threading.Tasks;
 
         /// <summary>
         /// Initializes a new instance with metadata about the original method.
-        /// </summary>
+		/// </summary>
         public {toolClassName}()
         {{
             this.Function = new OllamaSharp.Models.Chat.Function

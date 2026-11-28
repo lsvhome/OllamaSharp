@@ -433,7 +433,7 @@ internal static class AbstractionMapper
 	}
 
 	/// <summary>
-	/// Parses additional properties from a <see cref="EmbedResponse"/>.
+	/// Parses additional properties from an <see cref="EmbedResponse"/>.
 	/// </summary>
 	/// <param name="response">The response to parse.</param>
 	/// <returns>An <see cref="AdditionalPropertiesDictionary"/> object containing the parsed additional properties.</returns>
@@ -452,7 +452,7 @@ internal static class AbstractionMapper
 	/// Maps a string representation of a finish reason to a <see cref="ChatFinishReason"/>.
 	/// </summary>
 	/// <param name="ollamaDoneReason">The finish reason string.</param>
-	/// <returns>A <see cref="ChatFinishReason"/> object containing the chat finish reason.</returns>
+	/// <returns>A <see cref="ChatFinishReason"/> object containing the mapped finish reason.</returns>
 	private static ChatFinishReason? ToFinishReason(string? ollamaDoneReason)
 	{
 		return ollamaDoneReason switch

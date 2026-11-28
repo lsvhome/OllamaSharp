@@ -48,7 +48,7 @@ public abstract class SourceGeneratorTest
 		// add System and OllamaSharp references
 		var references = AppDomain.CurrentDomain
 			.GetAssemblies()
-			.Where(a => (a.FullName?.StartsWith("System.") ?? false) || (a.FullName?.Contains("OllamaSharp") ?? false))
+			.Where(a => (a.FullName?.StartsWith("System.") ?? false) || (a.FullName?.Contains("OllamaSharp") ?? false) || a.GetName().Name == "System.Runtime" || a.GetName().Name == "netstandard")
 			.Select(a => MetadataReference.CreateFromFile(a.Location))
 			.ToList();
 
