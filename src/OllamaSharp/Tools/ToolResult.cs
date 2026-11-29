@@ -16,7 +16,7 @@ public record ToolResult(Tool Tool, Message.ToolCall ToolCall, object? Result)
 	public static implicit operator Message(ToolResult toolResult)
 	{
 		var content = $"Tool: {Chat.StringifyToolCall(toolResult.ToolCall)}:\nResult: {toolResult.Result}";
-		return new Message(ChatRole.Tool, content);
+		return new Message(ChatRole.Tool, content) { ToolName = toolResult?.ToolCall?.Function?.Name };
 	}
 
 }
