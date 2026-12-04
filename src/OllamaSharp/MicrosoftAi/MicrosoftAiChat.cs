@@ -68,7 +68,7 @@ public class MicrosoftAiChat : IChat
 		var chatMessages = Messages.Select(AbstractionMapper.ToChatMessage).ToList();
 		var options = new ChatOptions
 		{
-			ModelId = Model,
+			Tools = tools.Select(t=>(AITool)t).ToArray()
 		};
 
 		var responseStream = _client.GetStreamingResponseAsync(chatMessages, options, cancellationToken);
