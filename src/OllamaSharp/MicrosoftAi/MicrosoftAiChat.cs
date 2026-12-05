@@ -120,30 +120,6 @@ public class MicrosoftAiChat : IChat
 			var answerMessage = messageBuilder.ToMessage();
 			Messages.Add(answerMessage);
 			OnMessage?.Invoke(this, new MessageEventArgs { Message = answerMessage, State = state });
-
-			if (ToolInvoker is not null && answerMessage.ToolCalls?.Any() == true && AllowRecursiveToolCalls)
-			{
-				var toolResultMessages = new List<Message>();
-				foreach (var toolCall in answerMessage.ToolCalls)
-				{
-					OnToolCall?.Invoke(this, new ToolCallEventArgs { ToolCall = toolCall, State = state });
-					var toolResult = await ToolInvoker.InvokeAsync(toolCall, tools ?? [], cancellationToken).ConfigureAwait(false);
-
-					var toolMsg = (Message)toolResult;
-					toolResultMessages.Add(toolMsg);
-
-					OnToolResult?.Invoke(this, new ToolResultEventArgs { ToolResult = toolResult, State = state });
-					Messages.Add(toolMsg);
-					OnMessage?.Invoke(this, new MessageEventArgs { Message = toolMsg, State = state });
-				}
-
-				if (toolResultMessages.Any())
-				{
-					var lastToolResult = toolResultMessages.Last();
-					await foreach (var answer in SendAsAsync(ChatRole.Tool, lastToolResult.Content ?? "", tools: tools, imagesAsBase64: imagesAsBase64, format: format, state: state, cancellationToken: cancellationToken).ConfigureAwait(false))
-						yield return answer;
-				}
-			}
 		}
 	}
 }
