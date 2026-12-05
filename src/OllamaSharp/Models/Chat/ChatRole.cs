@@ -92,4 +92,60 @@ public readonly struct ChatRole : IEquatable<ChatRole>
 
 	/// <inheritdoc />
 	public override string ToString() => _value;
+
+	public static implicit operator Microsoft.Extensions.AI.ChatRole?(ChatRole? value)
+	{
+		if (!value.HasValue)
+		{
+			return null;
+		}
+		else if (value == ChatRole.Assistant)
+		{
+			return Microsoft.Extensions.AI.ChatRole.Assistant;
+		}
+		else if (value == ChatRole.User)
+		{
+			return Microsoft.Extensions.AI.ChatRole.User;
+		}
+		else if (value == ChatRole.System)
+		{
+			return Microsoft.Extensions.AI.ChatRole.System;
+		}
+		else if (value == ChatRole.Tool)
+		{
+			return Microsoft.Extensions.AI.ChatRole.Tool;
+		}
+		else
+		{
+			throw new InvalidCastException();
+		}
+	}
+
+	public static implicit operator ChatRole?(Microsoft.Extensions.AI.ChatRole? value)
+	{
+		if (!value.HasValue)
+		{
+			return null;
+		}
+		else if (value == ChatRole.Assistant)
+		{
+			return ChatRole.Assistant;
+		}
+		else if (value == ChatRole.User)
+		{
+			return ChatRole.User;
+		}
+		else if (value == ChatRole.System)
+		{
+			return ChatRole.System;
+		}
+		else if (value == ChatRole.Tool)
+		{
+			return ChatRole.Tool;
+		}
+		else
+		{
+			throw new InvalidCastException();
+		}
+	}
 }
