@@ -12,7 +12,7 @@ namespace OllamaSharp.MicrosoftAi;
 /// <summary>
 /// Provides mapping functionality between OllamaSharp and Microsoft.Extensions.AI models.
 /// </summary>
-internal static class AbstractionMapper
+public static class AbstractionMapper
 {
 	private static readonly AIJsonSchemaTransformCache _schemaTransformCache = new(new AIJsonSchemaTransformOptions
 	{
