@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.AI;
 
 namespace OllamaSharp.Models.Chat;
 
@@ -381,6 +382,28 @@ public readonly struct ThinkValue : IEquatable<ThinkValue>
 	/// <returns>A boolean indicating whether the two ThinkValue instances are not equal.</returns>
 	public static bool operator !=(ThinkValue left, ThinkValue right) =>
 		!left.Equals(right);
+
+	public static explicit operator ReasoningEffort(ThinkValue? value)
+	{
+		if (!value.HasValue)
+		{
+			return ReasoningEffort.ExtraHigh;
+		}
+		else if (value == ThinkValue.High)
+		{
+			return ReasoningEffort.High;
+		}
+		else if (value == ThinkValue.Medium)
+		{
+			return ReasoningEffort.Medium;
+		}
+		else if (value == ThinkValue.Low)
+		{
+			return ReasoningEffort.Low;
+		}
+
+		return ReasoningEffort.ExtraHigh;
+	}
 }
 
 /// <summary>
