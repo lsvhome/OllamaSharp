@@ -86,5 +86,5 @@ public class MessageBuilder
 	/// <summary>
 	/// Indicates whether the current <see cref="MessageBuilder"/> instance contains any content, images, or tool calls.
 	/// </summary>
-	public bool HasValue => _contentBuilder.Length > 0 || _toolCalls.Any() || _images.Any();
+	public bool HasValue => _contentBuilder.Length > 0 || _thinkContentBuilder.Length > 0 || _toolCalls.Any() || _images.Any();
 }
