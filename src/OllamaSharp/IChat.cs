@@ -153,3 +153,18 @@ public class ChatMessageEventArgs : EventArgs
 	/// </summary>
 	public object? State { get; set; }
 }
+
+/// <summary>
+/// Event arguments for chat response events.
+/// </summary>
+public class ChatResponseEventArgs : EventArgs
+{
+	/// <summary>
+	/// The chat response associated with the event.
+	/// </summary>
+	public Microsoft.Extensions.AI.ChatResponse? ChatResponse { get; set; }
+	/// <summary>
+	/// The state object associated with the event.
+	/// </summary>
+	public object? State { get; set; }
+}
