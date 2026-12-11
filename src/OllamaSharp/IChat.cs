@@ -168,3 +168,18 @@ public class ChatResponseEventArgs : EventArgs
 	/// </summary>
 	public object? State { get; set; }
 }
+
+/// <summary>
+/// Event arguments for chat  tool approval request events.
+/// </summary>
+public class ToolApprovalRequestContentEventArgs : EventArgs
+{
+	/// <summary>
+	/// The chat response associated with the event.
+	/// </summary>
+	public IEnumerable<Microsoft.Extensions.AI.ToolApprovalRequestContent> ToolApprovalRequestContents { get; set; }
+	/// <summary>
+	/// The state object associated with the event.
+	/// </summary>
+	public object? State { get; set; }
+}
