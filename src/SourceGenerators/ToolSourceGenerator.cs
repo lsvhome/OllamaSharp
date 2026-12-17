@@ -235,7 +235,7 @@ public class ToolSourceGenerator : IIncrementalGenerator
 				}
 				else
 				{
-					paramLines.Add($@"{indent}{pType} {safeName} = args.ContainsKey(""{pName}"") ? ({pType})args[""{pName}""] : null;");
+					paramLines.Add($@"{indent}{pType} {safeName} = args.ContainsKey(""{pName}"") ? ({pType})args[""{pName}""] : default;");
 				}
 			}
 			else if (IsNumericType(tName))
@@ -310,7 +310,7 @@ $@"{(isAsync ? ASYNC_SIGNATURE : SYNC_SIGNATURE)}
 			{{
 				var ret = new
 				{{
-					Function = this.Function.Name,
+					Function = this.Function?.Name,
 					Result = ""False"",
 					Error = ex.Message,
 				}};
